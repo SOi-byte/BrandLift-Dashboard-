@@ -10,8 +10,8 @@ interface SignInPageProps {
 
 export function SignInPage({ onBack, onSuccess, onSignUpClick }: SignInPageProps) {
   const { signIn } = useAuth();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('a');
+  const [password, setPassword] = useState('1');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -55,20 +55,20 @@ export function SignInPage({ onBack, onSuccess, onSignUpClick }: SignInPageProps
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
           <div className="flex items-center space-x-3 mb-8">
             <Rocket className="h-8 w-8 text-blue-600" />
-            <span className="text-2xl font-bold text-gray-900">LaunchPad</span>
+            <span className="text-2xl font-bold text-gray-900">Brand Lift</span>
           </div>
 
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
           <p className="text-gray-600 mb-8">Sign in to your account to continue</p>
 
-          <form onSubmit={handleSignIn} className="space-y-4">
+          <form onSubmit={handleSignIn} className="space-y-4" noValidate>
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                 Email Address
               </label>
               <input
                 id="email"
-                type="email"
+                type="text"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"

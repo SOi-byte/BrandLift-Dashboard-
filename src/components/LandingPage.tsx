@@ -1,12 +1,22 @@
 import { Rocket, Target, TrendingUp, CheckCircle, Users, Zap, ArrowRight, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface LandingPageProps {
-  onGetStarted: () => void;
+  onGetStarted?: () => void;
 }
 
 export function LandingPage({ onGetStarted }: LandingPageProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleGetStarted = () => {
+    if (onGetStarted) {
+      onGetStarted();
+    } else {
+      navigate('/signin');
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -15,15 +25,15 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
               <Rocket className="h-8 w-8 text-blue-600" />
-              <span className="text-xl font-bold text-gray-900">Startup LaunchPad</span>
+              <span className="text-xl font-bold text-gray-900">Brand Lift</span>
             </div>
 
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-600 hover:text-blue-600 transition-colors">Features</a>
               <a href="#how-it-works" className="text-gray-600 hover:text-blue-600 transition-colors">How It Works</a>
               <a href="#resources" className="text-gray-600 hover:text-blue-600 transition-colors">Resources</a>
-              <button onClick={onGetStarted} className="text-gray-600 hover:text-blue-600 transition-colors">Login</button>
-              <button onClick={onGetStarted} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+              <button onClick={handleGetStarted} className="text-gray-600 hover:text-blue-600 transition-colors">Login</button>
+              <button onClick={handleGetStarted} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
                 Get Started
               </button>
             </div>
@@ -43,8 +53,8 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               <a href="#features" className="block text-gray-600 hover:text-blue-600 transition-colors">Features</a>
               <a href="#how-it-works" className="block text-gray-600 hover:text-blue-600 transition-colors">How It Works</a>
               <a href="#resources" className="block text-gray-600 hover:text-blue-600 transition-colors">Resources</a>
-              <button onClick={onGetStarted} className="block w-full text-left text-gray-600 hover:text-blue-600 transition-colors">Login</button>
-              <button onClick={onGetStarted} className="w-full bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+              <button onClick={handleGetStarted} className="block w-full text-left text-gray-600 hover:text-blue-600 transition-colors">Login</button>
+              <button onClick={handleGetStarted} className="w-full bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
                 Get Started
               </button>
             </div>
@@ -58,12 +68,12 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             <div>
               <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full mb-6">
                 <Zap className="h-4 w-4" />
-                <span className="text-sm font-medium">Launch Your IT Startup in Pakistan</span>
+                <span className="text-sm font-medium">Elevate Your Brand, Grow Your Business</span>
               </div>
 
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
                 Your Complete Guide to
-                <span className="text-blue-600"> Building & Launching</span> a Startup
+                <span className="text-blue-600"> Building & Growing</span> Your Brand
               </h1>
 
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
@@ -71,7 +81,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <button onClick={onGetStarted} className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-all transform hover:scale-105 flex items-center justify-center space-x-2 shadow-lg shadow-blue-600/30">
+                <button onClick={handleGetStarted} className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-all transform hover:scale-105 flex items-center justify-center space-x-2 shadow-lg shadow-blue-600/30">
                   <span className="font-semibold">Start Your Journey</span>
                   <ArrowRight className="h-5 w-5" />
                 </button>
@@ -273,9 +283,9 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             Ready to Turn Your Idea into Reality?
           </h2>
           <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-            Join hundreds of successful Pakistani entrepreneurs who launched their startups with LaunchPad
+            Join hundreds of successful Pakistani entrepreneurs who elevated their brands with Brand Lift
           </p>
-          <button onClick={onGetStarted} className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-gray-50 transition-all transform hover:scale-105 flex items-center space-x-2 mx-auto shadow-xl font-semibold">
+          <button onClick={handleGetStarted} className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-gray-50 transition-all transform hover:scale-105 flex items-center space-x-2 mx-auto shadow-xl font-semibold">
             <span>Start Your Journey Free</span>
             <ArrowRight className="h-5 w-5" />
           </button>
@@ -288,10 +298,10 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <Rocket className="h-6 w-6 text-blue-500" />
-                <span className="text-lg font-bold text-white">LaunchPad</span>
+                <span className="text-lg font-bold text-white">Brand Lift</span>
               </div>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Empowering Pakistani entrepreneurs to build and launch successful IT startups.
+                Empowering Pakistani entrepreneurs to elevate their brands and grow their businesses.
               </p>
             </div>
 
@@ -326,7 +336,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
           </div>
 
           <div className="border-t border-gray-800 pt-8 text-sm text-gray-400 text-center">
-            <p>&copy; 2024 Startup LaunchPad. All rights reserved. Made with care for Pakistani entrepreneurs.</p>
+            <p>&copy; 2024 Brand Lift. All rights reserved. Made with care for Pakistani entrepreneurs.</p>
           </div>
         </div>
       </footer>

@@ -72,7 +72,7 @@ export function SignUpPage({ onBack, onSuccess }: SignUpPageProps) {
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
           <div className="flex items-center space-x-3 mb-8">
             <Rocket className="h-8 w-8 text-blue-600" />
-            <span className="text-2xl font-bold text-gray-900">LaunchPad</span>
+            <span className="text-2xl font-bold text-gray-900">Brand Lift</span>
           </div>
 
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
